@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact The Saturn Resort – Reach us for reservations, inquiries, and information. Located in Tamil Nadu, India.">
+  <title>Contact Us – The Saturn Resort</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/lightbox.css">
+  <style>
+    /* ── CONTACT SECTIONS ── */
+    .contact-section { padding: 6rem 0; }
+    .contact-section.dark-bg { background: var(--dark-2); position: relative; }
+
+    /* ── CONTACT INFO CARDS ── */
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .contact-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 4px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .contact-card:hover {
+      border-color: var(--border);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-gold);
+    }
+    .contact-card:hover::after { opacity: 1; }
+    .contact-icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .contact-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .contact-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+    .contact-card a {
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+    .contact-card a:hover { color: var(--gold); }
+
+    /* ── TWO COLUMN LAYOUT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-form-wrap {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 4px;
+      padding: 2.5rem;
+    }
+    .contact-form-wrap h3 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .contact-form-wrap p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+    .map-wrap {
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 380px;
+      border: none;
+      display: block;
+    }
+    .map-info {
+      background: var(--dark-4);
+      padding: 1.5rem;
+    }
+    .map-info h4 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .map-info p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+    .map-direction-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.25rem;
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .map-direction-btn:hover {
+      background: var(--gold);
+      color: var(--dark);
+      border-color: var(--gold);
+    }
+
+    /* ── SOCIAL MEDIA ── */
+    .social-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .social-card {
+      border-radius: 4px;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      text-decoration: none;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+    }
+    .social-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-gold);
+      border-color: var(--border);
+    }
+    .social-emoji { font-size: 3rem; display: block; margin-bottom: 1rem; }
+    .social-card h4 { font-family: var(--font-serif); font-size: 1.1rem; color: var(--white); margin-bottom: 0.5rem; }
+    .social-card p { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .social-handle { font-size: 0.78rem; letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase; }
+
+    /* ── FAQ ACCORDION ── */
+    .faq-list {
+      margin-top: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--glass-bg);
+      transition: border-color 0.3s;
+    }
+    .faq-item.open { border-color: var(--gold); }
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--white);
+      transition: color 0.3s;
+      user-select: none;
+    }
+    .faq-question:hover { color: var(--gold); }
+    .faq-item.open .faq-question { color: var(--gold); }
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+      color: var(--gold);
+      transition: transform 0.4s ease;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); border-color: var(--gold); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s ease, padding 0.3s ease;
+    }
+    .faq-answer-inner {
+      padding: 0 1.5rem 1.25rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+    .faq-item.open .faq-answer { max-height: 400px; }
+
+    /* ── SUPPORT BOX ── */
+    .support-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+      padding: 3rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .support-item { text-align: center; }
+    .support-icon { font-size: 2rem; display: block; margin-bottom: 0.75rem; }
+    .support-item h5 { font-family: var(--font-serif); font-size: 1rem; color: var(--gold); margin-bottom: 0.5rem; }
+    .support-item p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+    @media (max-width: 1100px) {
+      .contact-cards { grid-template-columns: repeat(2, 1fr); }
+      .social-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .support-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .contact-cards { grid-template-columns: 1fr 1fr; }
+      .social-cards { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .contact-cards, .social-cards { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img class="nav-logo-img" src="images/logo.jpeg" alt="The Saturn Resort logo">
+        <div class="logo-copy">
+          <span class="logo-name">The Saturn Resort</span>
+          <span class="logo-tagline">A Paradise of Luxury & Comfort</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="facilities.html">Facilities</a></li>
+        <li><a href="restaurant.html">Dining</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <a href="booking.html" class="nav-book">Book Now</a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="nav-mobile" id="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="rooms.html">Rooms</a>
+    <a href="facilities.html">Facilities</a>
+    <a href="restaurant.html">Dining</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="activities.html">Activities</a>
+    <a href="events.html">Events</a>
+    <a href="contact.html">Contact</a>
+    <a href="booking.html" class="nav-book-mobile">Book Now</a>
+  </div>
+
+  <!-- ══════════════ PAGE HERO ══════════════ -->
+  <section class="page-hero">
+    <img src="images/garden.png" alt="Saturn Resort Gardens">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <span class="section-label">Get In Touch</span>
+      <h1>Contact Us</h1>
+      <p>We are here to assist you — anytime, always</p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span>Contact</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ CONTACT INFO CARDS ══════════════ -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="section-label">Reach Out to Us</span>
+        <h2 class="section-title">How to <span>Find Us</span></h2>
+        <div class="gold-divider"></div>
+        <p class="section-subtitle">Our dedicated team is available around the clock to assist with reservations, inquiries, and every detail of your perfect stay.</p>
+      </div>
+      <div class="contact-cards">
+        <div class="contact-card reveal reveal-delay-1">
+          <span class="contact-icon">📍</span>
+          <h4>Our Address</h4>
+          <p>The Saturn Resort<br>Lakeside Road<br>Nature Valley<br>Tamil Nadu – 641001<br>India</p>
+        </div>
+        <div class="contact-card reveal reveal-delay-2">
+          <span class="contact-icon">📞</span>
+          <h4>Phone Numbers</h4>
+          <p>
+            <strong style="color:var(--gold);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;">Main Reception</strong><br>
+            <a href="tel:+919876543210">+91 98765 43210</a><br><br>
+            <strong style="color:var(--gold);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;">Reservations</strong><br>
+            <a href="tel:+919432109876">+91 94321 09876</a>
+          </p>
+        </div>
+        <div class="contact-card reveal reveal-delay-3">
+          <span class="contact-icon">✉️</span>
+          <h4>Email Us</h4>
+          <p>
+            <strong style="color:var(--gold);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;">General</strong><br>
+            <a href="mailto:info@saturnresort.in">info@saturnresort.in</a><br><br>
+            <strong style="color:var(--gold);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;">Reservations</strong><br>
+            <a href="mailto:reservations@saturnresort.in">reservations@saturnresort.in</a>
+          </p>
+        </div>
+        <div class="contact-card reveal reveal-delay-4">
+          <span class="contact-icon">🕐</span>
+          <h4>Operating Hours</h4>
+          <p>
+            <strong style="color:var(--gold);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;">Check-In</strong><br>
+            2:00 PM onwards<br><br>
+            <strong style="color:var(--gold);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;">Check-Out</strong><br>
+            11:00 AM<br><br>
+            <strong style="color:var(--gold);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;">Front Desk</strong><br>
+            24 / 7 Always Open
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ CONTACT FORM + MAP ══════════════ -->
+  <section class="contact-section dark-bg">
+    <div class="stars-bg"></div>
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- LEFT: Contact Form -->
+        <div class="reveal-left">
+          <div class="contact-form-wrap">
+            <h3>Send Us a <em style="color:var(--gold);font-style:italic;">Message</em></h3>
+            <p>Fill in the form below and we'll get back to you within a few hours.</p>
+            <form id="contact-form" data-validate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="ct-name">Your Name *</label>
+                  <input type="text" id="ct-name" name="name" placeholder="Full name" required>
+                </div>
+                <div class="form-group">
+                  <label for="ct-email">Email Address *</label>
+                  <input type="email" id="ct-email" name="email" placeholder="your@email.com" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="ct-phone">Phone Number</label>
+                  <input type="tel" id="ct-phone" name="phone" placeholder="+91 XXXXX XXXXX">
+                </div>
+                <div class="form-group">
+                  <label for="ct-subject">Subject *</label>
+                  <select id="ct-subject" name="subject" required>
+                    <option value="" disabled selected>Choose a subject</option>
+                    <option value="general">General Inquiry</option>
+                    <option value="reservation">Reservation</option>
+                    <option value="event">Event Booking</option>
+                    <option value="feedback">Feedback &amp; Reviews</option>
+                    <option value="complaint">Complaint / Issue</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="ct-message">Your Message *</label>
+                <textarea id="ct-message" name="message" rows="5" placeholder="How can we help you? Please share any details that will help us assist you better..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;">
+                Send Message ✈️
+              </button>
+              <p style="text-align:center;color:var(--text-muted);font-size:0.78rem;margin-top:1rem;">
+                We typically respond within 2–4 hours during business hours.
+              </p>
+            </form>
+          </div>
+        </div>
+
+        <!-- RIGHT: Map -->
+        <div class="reveal-right">
+          <div class="map-wrap">
+            <iframe
+              src="https://maps.google.com/maps?q=Coimbatore+Tamil+Nadu&output=embed&hl=en&z=12"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="The Saturn Resort Location Map">
+            </iframe>
+            <div class="map-info">
+              <h4>📍 The Saturn Resort</h4>
+              <p>Lakeside Road, Nature Valley, Tamil Nadu – 641001. Approximately 25 km from Coimbatore International Airport. Transport and pickup service available on request.</p>
+              <a href="https://maps.google.com?q=Coimbatore+Tamil+Nadu" target="_blank" rel="noopener" class="map-direction-btn">
+                🗺️ Get Directions
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick contact options -->
+          <div style="margin-top:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <a href="tel:+919876543210" style="display:flex;align-items:center;gap:0.75rem;padding:1.25rem;background:var(--glass-bg);border:1px solid var(--border);border-radius:4px;transition:var(--transition);text-decoration:none;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
+              <span style="font-size:1.5rem;">📞</span>
+              <div>
+                <div style="font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.2rem;">Call Now</div>
+                <div style="font-size:0.9rem;color:var(--white);">+91 98765 43210</div>
+              </div>
+            </a>
+            <a href="https://wa.me/919876543210" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:0.75rem;padding:1.25rem;background:var(--glass-bg);border:1px solid var(--border);border-radius:4px;transition:var(--transition);text-decoration:none;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
+              <span style="font-size:1.5rem;">💬</span>
+              <div>
+                <div style="font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.2rem;">WhatsApp</div>
+                <div style="font-size:0.9rem;color:var(--white);">Chat With Us</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SOCIAL MEDIA ══════════════ -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="section-label">Follow Our Journey</span>
+        <h2 class="section-title">Connect on <span>Social Media</span></h2>
+        <div class="gold-divider"></div>
+        <p class="section-subtitle">Stay updated with our latest offers, events, and beautiful moments from The Saturn Resort.</p>
+      </div>
+      <div class="social-cards">
+        <a href="#" class="social-card reveal reveal-delay-1" aria-label="Instagram">
+          <span class="social-emoji">📸</span>
+          <h4>Instagram</h4>
+          <p>Daily stories, reels, and stunning resort photos that inspire wanderlust</p>
+          <div class="social-handle">@saturnresort</div>
+        </a>
+        <a href="#" class="social-card reveal reveal-delay-2" aria-label="Facebook">
+          <span class="social-emoji">👍</span>
+          <h4>Facebook</h4>
+          <p>Events, offers, guest reviews, and all our latest news and announcements</p>
+          <div class="social-handle">/TheSaturnResort</div>
+        </a>
+        <a href="https://wa.me/919876543210" target="_blank" class="social-card reveal reveal-delay-3" aria-label="WhatsApp">
+          <span class="social-emoji">💬</span>
+          <h4>WhatsApp</h4>
+          <p>Instant messaging for quick queries, reservations, and real-time support</p>
+          <div class="social-handle">+91 98765 43210</div>
+        </a>
+        <a href="#" class="social-card reveal reveal-delay-4" aria-label="YouTube">
+          <span class="social-emoji">▶️</span>
+          <h4>YouTube</h4>
+          <p>Resort tours, event highlights, guest testimonials, and behind-the-scenes</p>
+          <div class="social-handle">Saturn Resort TV</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ FAQ ACCORDION ══════════════ -->
+  <section class="contact-section dark-bg" id="faq">
+    <div class="stars-bg"></div>
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="section-label">Common Questions</span>
+        <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+        <div class="gold-divider"></div>
+        <p class="section-subtitle">Find answers to the most common questions about your stay at The Saturn Resort.</p>
+      </div>
+
+      <div class="faq-list reveal">
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What are the check-in and check-out times?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Standard check-in time is <strong style="color:var(--gold);">2:00 PM</strong> and check-out is at <strong style="color:var(--gold);">11:00 AM</strong>. Early check-in and late check-out can be arranged upon request, subject to availability. Please contact our front desk in advance to make arrangements. Our 24/7 team is happy to assist with luggage storage for early arrivals or late departures.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Is there free Wi-Fi available throughout the resort?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Yes, <strong style="color:var(--gold);">high-speed complimentary Wi-Fi</strong> is available throughout the entire resort — in all rooms, common areas, the restaurant, conference hall, and outdoor spaces. The Wi-Fi password is provided at check-in. For corporate guests requiring dedicated bandwidth, enhanced packages are available upon request.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Do you have a swimming pool? What are the pool timings?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              We have a stunning <strong style="color:var(--gold);">infinity pool</strong> overlooking the beautiful lakeside landscape. The pool is open from <strong style="color:var(--gold);">6:30 AM to 8:00 PM</strong> daily. Poolside towels and sunbeds are complimentary for all resort guests. Children under 12 must be accompanied by an adult. A shallow kids' pool section is also available.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Can I host a wedding at The Saturn Resort?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Absolutely! The Saturn Resort is a premier wedding destination with multiple stunning venues. Our <strong style="color:var(--gold);">Grand Ballroom</strong> accommodates up to 500 guests and our sprawling <strong style="color:var(--gold);">Garden Lawn</strong> can host up to 1,000 guests. We offer complete wedding packages including decoration, catering, photography coordination, and a dedicated wedding planner. Wedding packages start from <strong style="color:var(--gold);">₹2,50,000</strong>. Contact our events team for a customized proposal.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Is the spa available to non-staying guests?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Yes, our <strong style="color:var(--gold);">Luxury Spa</strong> is open to day visitors as well, subject to availability. Prior appointment is recommended. Day spa packages are available and can be booked by calling our reservation desk at <a href="tel:+919876543210" style="color:var(--gold);">+91 98765 43210</a>. Resort guests receive priority booking and a 15% discount on all spa treatments.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Do you offer airport transfer services?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Yes, we offer <strong style="color:var(--gold);">airport transfer services</strong> from Coimbatore International Airport (approximately 25 km from the resort). Transfers can be arranged for both arrival and departure. Please provide your flight details at least 24 hours in advance. Transfers are chargeable and pricing varies by vehicle type. Please contact us at <a href="mailto:info@saturnresort.in" style="color:var(--gold);">info@saturnresort.in</a> to book.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What is the cancellation and refund policy?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Our standard cancellation policy is as follows:
+              <ul style="margin-top:0.75rem;padding-left:1.5rem;color:var(--text-muted);line-height:2;">
+                <li><strong style="color:var(--gold);">7+ days before arrival:</strong> Full refund of advance payment</li>
+                <li><strong style="color:var(--gold);">3–7 days before arrival:</strong> 50% refund</li>
+                <li><strong style="color:var(--gold);">Less than 3 days:</strong> No refund (room credit may be offered)</li>
+                <li><strong style="color:var(--gold);">Special event dates:</strong> Non-refundable; please check at time of booking</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Are pets allowed at The Saturn Resort?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              We love animals! However, for the comfort of all our guests, <strong style="color:var(--gold);">pets are not permitted inside rooms or food areas</strong>. Select cottage and villa accommodations do offer pet-friendly options with prior approval. Pets must be kept on a leash in outdoor areas and guests are responsible for all care. Please contact us in advance to discuss pet-friendly arrangements for your specific booking.
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /faq-list -->
+
+      <div class="text-center" style="margin-top:2.5rem;">
+        <p style="color:var(--text-muted);margin-bottom:1.5rem;">Still have questions? Our team is always happy to help.</p>
+        <a href="tel:+919876543210" class="btn btn-gold" style="margin-right:1rem;">Call Us Now</a>
+        <a href="mailto:info@saturnresort.in" class="btn btn-outline">Email Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ CUSTOMER SUPPORT ══════════════ -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="section-label">We're Here for You</span>
+        <h2 class="section-title">Customer <span>Support</span></h2>
+        <div class="gold-divider"></div>
+      </div>
+      <div class="support-box reveal">
+        <div class="support-item">
+          <span class="support-icon">🕐</span>
+          <h5>24/7 Front Desk</h5>
+          <p>Our front desk team is available around the clock. Whether it's a midnight request or an early morning query — we're always here.</p>
+          <div style="margin-top:1rem;color:var(--gold);font-size:0.82rem;font-weight:600;">+91 98765 43210</div>
+        </div>
+        <div class="support-item">
+          <span class="support-icon">🆘</span>
+          <h5>Emergency Contact</h5>
+          <p>For any urgent medical, safety, or emergency situation, our emergency response line is available 24 hours a day, 7 days a week.</p>
+          <div style="margin-top:1rem;color:var(--gold);font-size:0.82rem;font-weight:600;">+91 94321 09876</div>
+        </div>
+        <div class="support-item">
+          <span class="support-icon">💬</span>
+          <h5>WhatsApp Support</h5>
+          <p>For quick responses, reach us on WhatsApp. Ideal for booking confirmations, activity inquiries, and general assistance.</p>
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener" style="display:inline-block;margin-top:1rem;color:var(--gold);font-size:0.82rem;font-weight:600;">Chat Now →</a>
+        </div>
+      </div>
+
+      <!-- Emergency info strip -->
+      <div style="margin-top:2rem;padding:1.5rem 2rem;background:rgba(201,168,76,0.05);border:1px solid var(--border);border-radius:4px;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;" class="reveal">
+        <span style="font-size:1.8rem;">⚡</span>
+        <div>
+          <div style="font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.25rem;">Emergency Line — Available 24/7</div>
+          <div style="color:var(--white);font-size:1.05rem;font-weight:500;">
+            For medical emergencies, security concerns, or urgent assistance, call immediately:
+            <a href="tel:+919432109876" style="color:var(--gold);font-weight:700;"> +91 94321 09876</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-name">☿ The Saturn Resort</div>
+          <div class="logo-tagline">A Paradise of Luxury &amp; Comfort</div>
+          <p>Where nature meets luxury and every moment becomes a cherished memory. Your premier destination for world-class hospitality.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook" id="footer-fb">𝐟</a>
+            <a href="#" aria-label="Instagram" id="footer-ig">📷</a>
+            <a href="#" aria-label="Twitter" id="footer-tw">𝕏</a>
+            <a href="#" aria-label="YouTube" id="footer-yt">▶</a>
+            <a href="#" aria-label="WhatsApp" id="footer-wa">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="rooms.html">Rooms &amp; Suites</a></li>
+            <li><a href="facilities.html">Facilities</a></li>
+            <li><a href="restaurant.html">Restaurant</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="activities.html">Activities</a></li>
+            <li><a href="events.html">Events &amp; Celebrations</a></li>
+            <li><a href="booking.html">Book Now</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="contact.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item">
+            <span class="icon">📍</span>
+            <span>The Saturn Resort, Lakeside Road, Nature Valley, Tamil Nadu – 641001</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">📞</span>
+            <span>+91 98765 43210<br>+91 94321 09876</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">✉️</span>
+            <span>info@saturnresort.in<br>reservations@saturnresort.in</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">🕐</span>
+            <span>Check-in: 2:00 PM<br>Check-out: 11:00 AM</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 The Saturn Resort. All rights reserved.</p>
+        <p>Designed with ❤️ for unforgettable experiences | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="js/main.js"></script>
+  <script>
+    // ── FAQ ACCORDION ──
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const item = question.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+
+        // Close all
+        document.querySelectorAll('.faq-item').forEach(el => {
+          el.classList.remove('open');
+          el.querySelector('.faq-answer').style.maxHeight = null;
+        });
+
+        // Open clicked (if it wasn't already open)
+        if (!isOpen) {
+          item.classList.add('open');
+          const answer = item.querySelector('.faq-answer');
+          const inner = item.querySelector('.faq-answer-inner');
+          answer.style.maxHeight = inner.scrollHeight + 40 + 'px';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

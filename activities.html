@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Activities & Entertainment at The Saturn Resort – Campfire nights, DJ events, outdoor sports, indoor games, yoga, and much more.">
+  <title>Activities &amp; Entertainment – The Saturn Resort</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/lightbox.css">
+  <style>
+    /* ── PAGE SECTIONS ── */
+    .act-section { padding: 6rem 0; }
+    .act-section:nth-child(even) { background: var(--dark-2); position: relative; }
+
+    /* ── FEATURE BLOCK (Image + Text side by side) ── */
+    .feature-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .feature-block.reverse { direction: rtl; }
+    .feature-block.reverse > * { direction: ltr; }
+    .feature-img-wrap {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .feature-img-wrap img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 4px;
+      transition: transform 0.6s ease;
+    }
+    .feature-img-wrap:hover img { transform: scale(1.04); }
+    .feature-img-badge {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 0.5rem 1.25rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 2px;
+    }
+    .feature-text { }
+    .feature-text ul {
+      list-style: none;
+      margin: 1.5rem 0 2rem;
+    }
+    .feature-text ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .feature-text ul li:last-child { border-bottom: none; }
+    .feature-text ul li .li-icon { color: var(--gold); font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+    .info-chips {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .info-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .info-chip .dot { color: var(--gold); }
+
+    /* ── ACTIVITIES CARDS GRID ── */
+    .act-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .act-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 4px;
+      padding: 2rem 1.75rem;
+      transition: var(--transition);
+    }
+    .act-card:hover {
+      border-color: var(--border);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-gold);
+    }
+    .act-card .act-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .act-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+    .act-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+    .act-card .act-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.75rem;
+      border-radius: 2px;
+    }
+
+    /* ── WELLNESS GRID ── */
+    .wellness-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .wellness-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+    .wellness-card:hover {
+      border-color: var(--border);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-gold);
+    }
+    .wellness-icon { font-size: 2.8rem; display: block; margin-bottom: 1rem; }
+    .wellness-card h4 { font-family: var(--font-serif); font-size: 1.15rem; margin-bottom: 0.6rem; color: var(--gold); }
+    .wellness-card p { font-size: 0.88rem; color: var(--text-muted); }
+    .wellness-time {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    /* ── CTA BOOKING NOTICE ── */
+    .act-booking-notice {
+      background: linear-gradient(135deg, var(--dark-3) 0%, var(--dark-4) 100%);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .act-booking-notice h3 { font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 1rem; color: var(--white); }
+    .act-booking-notice p { color: var(--text-muted); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+    @media (max-width: 900px) {
+      .feature-block { grid-template-columns: 1fr; gap: 2rem; }
+      .feature-block.reverse { direction: ltr; }
+      .feature-img-wrap img { height: 300px; }
+    }
+    @media (max-width: 768px) {
+      .act-cards { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .act-cards, .wellness-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img class="nav-logo-img" src="images/logo.jpeg" alt="The Saturn Resort logo">
+        <div class="logo-copy">
+          <span class="logo-name">The Saturn Resort</span>
+          <span class="logo-tagline">A Paradise of Luxury & Comfort</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="facilities.html">Facilities</a></li>
+        <li><a href="restaurant.html">Dining</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="activities.html" class="active">Activities</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="booking.html" class="nav-book">Book Now</a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="nav-mobile" id="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="rooms.html">Rooms</a>
+    <a href="facilities.html">Facilities</a>
+    <a href="restaurant.html">Dining</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="activities.html">Activities</a>
+    <a href="events.html">Events</a>
+    <a href="contact.html">Contact</a>
+    <a href="booking.html" class="nav-book-mobile">Book Now</a>
+  </div>
+
+  <!-- ══════════════ PAGE HERO ══════════════ -->
+  <section class="page-hero">
+    <img src="images/campfire.png" alt="Campfire Activities at The Saturn Resort">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <span class="section-label">Fun &amp; Adventure Awaits</span>
+      <h1>Activities &amp; Entertainment</h1>
+      <p>Discover endless ways to create unforgettable memories</p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span>Activities</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ INTRO ══════════════ -->
+  <section class="act-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="section-label">Something for Everyone</span>
+        <h2 class="section-title">Endless <span>Adventures</span> Await You</h2>
+        <div class="gold-divider"></div>
+        <p class="section-subtitle">At The Saturn Resort, we believe a truly memorable stay is about more than just a beautiful room. From thrilling outdoor sports to peaceful wellness activities, campfire magic to DJ nights — every moment here is an experience worth cherishing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ CAMPFIRE & BONFIRE ══════════════ -->
+  <section class="act-section" id="campfire">
+    <div class="stars-bg"></div>
+    <div class="container">
+      <div class="feature-block">
+        <div class="feature-img-wrap reveal-left">
+          <img src="images/campfire.png" alt="Campfire Night at Saturn Resort">
+          <div class="feature-img-badge">🔥 Every Evening</div>
+        </div>
+        <div class="feature-text reveal-right">
+          <span class="section-label">Magical Evenings</span>
+          <h2 class="section-title">Campfire &amp; <span>Bonfire Nights</span></h2>
+          <div class="gold-divider"></div>
+          <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1rem;">
+            As the sun sets over the resort's serene landscape, gather around our beautifully arranged bonfires and let the magic of the night unfold. Our campfire evenings create an atmosphere of warmth, community, and wonder that guests remember for years.
+          </p>
+          <ul>
+            <li>
+              <span class="li-icon">🎭</span>
+              <div><strong style="color:var(--white);">Storytelling Sessions</strong><br>Enchanting folk tales and resort lore narrated under a starlit sky</div>
+            </li>
+            <li>
+              <span class="li-icon">🎵</span>
+              <div><strong style="color:var(--white);">Live Music Around the Fire</strong><br>Acoustic performances and cultural music to set the mood</div>
+            </li>
+            <li>
+              <span class="li-icon">🍖</span>
+              <div><strong style="color:var(--white);">Campfire BBQ</strong><br>Fresh grilled delicacies prepared right beside the bonfire</div>
+            </li>
+            <li>
+              <span class="li-icon">🔭</span>
+              <div><strong style="color:var(--white);">Star Gazing</strong><br>Telescopes available for a breathtaking view of the night sky</div>
+            </li>
+          </ul>
+          <div class="info-chips">
+            <span class="info-chip"><span class="dot">⏰</span> Every Evening 7PM–11PM</span>
+            <span class="info-chip"><span class="dot">🌿</span> Seasonal &amp; Year-Round</span>
+            <span class="info-chip"><span class="dot">👨‍👩‍👧</span> Family Friendly</span>
+          </div>
+          <div style="margin-top:2rem;">
+            <a href="booking.html" class="btn btn-gold">Book Your Evening</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ DJ NIGHTS & LIVE MUSIC ══════════════ -->
+  <section class="act-section">
+    <div class="container">
+      <div class="feature-block reverse">
+        <div class="feature-img-wrap reveal-right">
+          <img src="images/campfire.png" alt="DJ Night at Saturn Resort">
+          <div class="feature-img-badge">🎤 Fri &amp; Sat Nights</div>
+        </div>
+        <div class="feature-text reveal-left">
+          <span class="section-label">Nights to Remember</span>
+          <h2 class="section-title">DJ Nights &amp; <span>Live Music</span></h2>
+          <div class="gold-divider"></div>
+          <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1rem;">
+            Let the beat move you. Our open-air amphitheater transforms into a vibrant celebration every weekend, with professional DJs, live folk performances, and spectacular cultural dance shows.
+          </p>
+          <ul>
+            <li>
+              <span class="li-icon">🎧</span>
+              <div><strong style="color:var(--white);">Weekend DJ Nights</strong><br>Every Friday &amp; Saturday — professional DJ sets until midnight</div>
+            </li>
+            <li>
+              <span class="li-icon">🎻</span>
+              <div><strong style="color:var(--white);">Live Folk Music Performances</strong><br>Authentic regional music celebrating local culture</div>
+            </li>
+            <li>
+              <span class="li-icon">💃</span>
+              <div><strong style="color:var(--white);">Cultural Dance Shows</strong><br>Traditional Bharatanatyam and folk dance performances</div>
+            </li>
+            <li>
+              <span class="li-icon">🎪</span>
+              <div><strong style="color:var(--white);">Open Air Amphitheater</strong><br>State-of-the-art sound system under the open sky</div>
+            </li>
+          </ul>
+          <div class="info-chips">
+            <span class="info-chip"><span class="dot">⏰</span> Friday &amp; Saturday 8PM</span>
+            <span class="info-chip"><span class="dot">🎟️</span> Complimentary for Guests</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ OUTDOOR ADVENTURE ══════════════ -->
+  <section class="act-section" style="background:var(--dark-2);position:relative;">
+    <div class="stars-bg"></div>
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="section-label">Get Active</span>
+        <h2 class="section-title">Outdoor <span>Adventure</span> Activities</h2>
+        <div class="gold-divider"></div>
+        <p class="section-subtitle">Embrace the thrill of the outdoors with our wide range of sports and adventure activities set amidst the resort's beautiful natural landscape.</p>
+      </div>
+      <div class="act-cards">
+        <div class="act-card glass-card reveal reveal-delay-1">
+          <span class="act-icon">🏏</span>
+          <h4>Cricket</h4>
+          <p>Full-sized cricket ground with professional pitch. Equipment and coaches provided. Evening tournaments organized for groups.</p>
+          <span class="act-tag">Outdoor · All Day</span>
+        </div>
+        <div class="act-card glass-card reveal reveal-delay-2">
+          <span class="act-icon">🏐</span>
+          <h4>Volleyball</h4>
+          <p>Well-maintained volleyball court with nets. Evening tournaments and friendly matches — perfect for team bonding and families.</p>
+          <span class="act-tag">Outdoor · Evenings</span>
+        </div>
+        <div class="act-card glass-card reveal reveal-delay-3">
+          <span class="act-icon">🚴</span>
+          <h4>Cycling</h4>
+          <p>Explore the resort's scenic trails on well-maintained bicycles. Guided cycling tours through forest pathways and lakeside routes.</p>
+          <span class="act-tag">Outdoor · Morning &amp; Evening</span>
+        </div>
+        <div class="act-card glass-card reveal reveal-delay-4">
+          <span class="act-icon">🏸</span>
+          <h4>Badminton</h4>
+          <p>Covered badminton courts with equipment provided. Play at your leisure or join our weekend tournaments for exciting competition.</p>
+          <span class="act-tag">Covered Court · All Day</span>
+        </div>
+        <div class="act-card glass-card reveal reveal-delay-1">
+          <span class="act-icon">🥾</span>
+          <h4>Nature Trekking</h4>
+          <p>Guided trekking trails through lush forest terrain. 2–3 hour treks led by expert guides with stunning viewpoints along the way.</p>
+          <span class="act-tag">Guided · Morning Treks</span>
+        </div>
+        <div class="act-card glass-card reveal reveal-delay-2">
+          <span class="act-icon">🚣</span>
+          <h4>Boat Rides</h4>
+          <p>Serene rowing and motorboat rides on our pristine lake. Sunrise and sunset rides available — an absolute must-experience.</p>
+          <span class="act-tag">Lake · Sunrise &amp; Sunset</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ INDOOR ENTERTAINMENT ══════════════ -->
+  <section class="act-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="section-label">Indoor Fun</span>
+        <h2 class="section-title">Indoor <span>Entertainment</span> Zone</h2>
+        <div class="gold-divider"></div>
+        <p class="section-subtitle">When the weather calls for indoor activities, our entertainment zone keeps the fun going with a wide range of games and activities.</p>
+      </div>
+      <div class="act-cards">
+        <div class="act-card glass-card reveal reveal-delay-1">
+          <span class="act-icon">🎱</span>
+          <h4>Billiards &amp; Snooker</h4>
+          <p>Professional-grade billiards and snooker tables. Cues, balls, and chalk provided. Perfect for leisurely evenings.</p>
+          <span class="act-tag">Indoor · All Hours</span>
+        </div>
+        <div class="act-card glass-card reveal reveal-delay-2">
+          <span class="act-icon">🏓</span>
+          <h4>Table Tennis</h4>
+          <p>International standard TT tables with paddles and balls. Friendly matches or intensive training — your choice.</p>
+          <span class="act-tag">Indoor · All Hours</span>
+        </div>
+        <div class="act-card glass-card reveal reveal-delay-3">
+          <span class="act-icon">🎯</span>
+          <h4>Carrom Boards</h4>
+          <p>Classic Indian board game available for all ages. Multiple boards available for group play. A favorite for family gatherings.</p>
+          <span class="act-tag">Indoor · Family Friendly</span>
+        </div>
+        <div class="act-card glass-card reveal reveal-delay-4">
+          <span class="act-icon">♟️</span>
+          <h4>Chess &amp; Board Games</h4>
+          <p>Chess, Ludo, Scrabble, and a wide variety of board games. Perfect for quiet evenings and intellectual recreation.</p>
+          <span class="act-tag">Indoor · All Ages</span>
+        </div>
+        <div class="act-card glass-card reveal reveal-delay-1">
+          <span class="act-icon">🎮</span>
+          <h4>Gaming Zone</h4>
+          <p>Modern gaming consoles and video games for adults and children. Racing, sports, and adventure games to keep everyone entertained.</p>
+          <span class="act-tag">Indoor · Kids &amp; Adults</span>
+        </div>
+        <div class="act-card glass-card reveal reveal-delay-2">
+          <span class="act-icon">🎲</span>
+          <h4>Card Games &amp; Puzzles</h4>
+          <p>Rummy, Uno, and a variety of card games. Large puzzle sets for a meditative, relaxing pastime experience.</p>
+          <span class="act-tag">Indoor · All Guests</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ WELLNESS ACTIVITIES ══════════════ -->
+  <section class="act-section" style="background:var(--dark-2);position:relative;">
+    <div class="stars-bg"></div>
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="section-label">Mind, Body &amp; Soul</span>
+        <h2 class="section-title">Wellness &amp; <span>Serenity</span></h2>
+        <div class="gold-divider"></div>
+        <p class="section-subtitle">Reconnect with yourself through our holistic wellness program. From sunrise yoga to peaceful nature walks, nourish your soul amidst nature's finest beauty.</p>
+      </div>
+      <div class="wellness-grid">
+        <div class="wellness-card reveal reveal-delay-1">
+          <span class="wellness-icon">🧘</span>
+          <h4>Morning Yoga</h4>
+          <p>Expert-led yoga sessions in our open pavilion overlooking the lake. For all levels — beginners to advanced practitioners.</p>
+          <span class="wellness-time">⏰ Daily 6:00 AM – 7:30 AM</span>
+        </div>
+        <div class="wellness-card reveal reveal-delay-2">
+          <span class="wellness-icon">🕊️</span>
+          <h4>Meditation Classes</h4>
+          <p>Guided meditation and breathing exercises to calm the mind and restore inner peace in a tranquil garden setting.</p>
+          <span class="wellness-time">⏰ Daily 7:30 AM – 8:15 AM</span>
+        </div>
+        <div class="wellness-card reveal reveal-delay-3">
+          <span class="wellness-icon">🌿</span>
+          <h4>Nature Walks</h4>
+          <p>Gentle guided walks through the resort's 15-acre property. Breathe in fresh air, explore flora, and connect with nature.</p>
+          <span class="wellness-time">⏰ Morning &amp; Evening</span>
+        </div>
+        <div class="wellness-card reveal reveal-delay-4">
+          <span class="wellness-icon">🦅</span>
+          <h4>Bird Watching</h4>
+          <p>Spot rare and exotic birds in the resort's natural habitat. Binoculars and a field guide provided by our nature experts.</p>
+          <span class="wellness-time">⏰ Early Morning Sessions</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ KIDS ACTIVITIES ══════════════ -->
+  <section class="act-section" id="kids">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="section-label">For Our Little Stars</span>
+        <h2 class="section-title">Kids <span>Activity</span> Zone</h2>
+        <div class="gold-divider"></div>
+        <p class="section-subtitle">We believe every member of the family deserves a perfect holiday. Our specially designed kids' zone ensures children have the time of their lives.</p>
+      </div>
+      <div class="act-cards">
+        <div class="act-card glass-card reveal reveal-delay-1">
+          <span class="act-icon">🛝</span>
+          <h4>Outdoor Play Area</h4>
+          <p>Safe and exciting outdoor playground with slides, swings, climbing structures, and sand play — designed for children of all ages.</p>
+          <span class="act-tag">Kids · Outdoor</span>
+        </div>
+        <div class="act-card glass-card reveal reveal-delay-2">
+          <span class="act-icon">🗺️</span>
+          <h4>Treasure Hunts</h4>
+          <p>Exciting resort-wide treasure hunts with clues, puzzles, and prizes. Organized by our activity team for groups and families.</p>
+          <span class="act-tag">Kids · 5–14 Years</span>
+        </div>
+        <div class="act-card glass-card reveal reveal-delay-3">
+          <span class="act-icon">🎨</span>
+          <h4>Art &amp; Craft</h4>
+          <p>Creative workshops where kids explore painting, clay modeling, and nature crafts. Materials and guidance provided by our team.</p>
+          <span class="act-tag">Kids · Creative Fun</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ BOOKING CTA ══════════════ -->
+  <section class="act-section" style="background:var(--dark-2);position:relative;">
+    <div class="stars-bg"></div>
+    <div class="container">
+      <div class="act-booking-notice reveal">
+        <span class="section-label" style="display:block;margin-bottom:1rem;">Plan Your Experience</span>
+        <h3>Ready to Dive Into the <em style="color:var(--gold);font-style:italic;">Adventure?</em></h3>
+        <p>Most activities are complimentary for resort guests. Special experiences such as guided treks, boat rides, and cooking classes can be pre-booked for a personalized experience.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="booking.html" class="btn btn-gold">Book Your Stay</a>
+          <a href="contact.html" class="btn btn-outline">Enquire About Activities</a>
+        </div>
+        <div style="margin-top:2rem;padding-top:2rem;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;text-align:left;">
+          <div>
+            <div style="color:var(--gold);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.3rem;">Contact</div>
+            <div style="color:var(--white);font-size:0.95rem;">+91 98765 43210</div>
+          </div>
+          <div>
+            <div style="color:var(--gold);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.3rem;">Email</div>
+            <div style="color:var(--white);font-size:0.95rem;">activities@saturnresort.in</div>
+          </div>
+          <div>
+            <div style="color:var(--gold);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.3rem;">Activities Desk Hours</div>
+            <div style="color:var(--white);font-size:0.95rem;">7:00 AM – 9:00 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-name">☿ The Saturn Resort</div>
+          <div class="logo-tagline">A Paradise of Luxury &amp; Comfort</div>
+          <p>Where nature meets luxury and every moment becomes a cherished memory. Your premier destination for world-class hospitality.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook" id="footer-fb">𝐟</a>
+            <a href="#" aria-label="Instagram" id="footer-ig">📷</a>
+            <a href="#" aria-label="Twitter" id="footer-tw">𝕏</a>
+            <a href="#" aria-label="YouTube" id="footer-yt">▶</a>
+            <a href="#" aria-label="WhatsApp" id="footer-wa">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="rooms.html">Rooms &amp; Suites</a></li>
+            <li><a href="facilities.html">Facilities</a></li>
+            <li><a href="restaurant.html">Restaurant</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="activities.html">Activities</a></li>
+            <li><a href="events.html">Events &amp; Celebrations</a></li>
+            <li><a href="booking.html">Book Now</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="contact.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item">
+            <span class="icon">📍</span>
+            <span>The Saturn Resort, Lakeside Road, Nature Valley, Tamil Nadu – 641001</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">📞</span>
+            <span>+91 98765 43210<br>+91 94321 09876</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">✉️</span>
+            <span>info@saturnresort.in<br>reservations@saturnresort.in</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">🕐</span>
+            <span>Check-in: 2:00 PM<br>Check-out: 11:00 AM</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 The Saturn Resort. All rights reserved.</p>
+        <p>Designed with ❤️ for unforgettable experiences | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
